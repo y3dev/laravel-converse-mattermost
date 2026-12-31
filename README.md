@@ -2,7 +2,7 @@
 
 A [Mattermost](https://mattermost.com) driver for [Laravel Converse](https://laravel.com/php/docs/converse).
 
-It does not talk to Mattermost directly. [Mattermost Message Gateway](https://github.com/yvesmariano/mattermost-message-gateway) listens to the Mattermost WebSocket and delivers signed webhooks, and the driver replies through the gateway's HTTP API. That covers public and private channels, threads and direct messages, and the Mattermost token stays in the gateway.
+It does not talk to Mattermost directly. [Mattermost Message Gateway](https://github.com/y3dev/mattermost-message-gateway) listens to the Mattermost WebSocket and delivers signed webhooks, and the driver replies through the gateway's HTTP API. That covers public and private channels, threads and direct messages, and the Mattermost token stays in the gateway.
 
 ```
 Mattermost ──WebSocket──▶ Gateway ──signed webhook──▶ Laravel Converse
@@ -81,7 +81,7 @@ Converse handles messages on your queue, so a queue worker must be running.
 | Buttons, selects, approvals | Shown as text, not clickable. Approvals are answered by replying `yes` or `no`. |
 | Incoming reactions, edits and deletions | Not yet. Other events listed in `FORWARD_EVENTS` are ignored. |
 
-Sending, deleting, ephemeral messages, direct messages and user lookup need the gateway routes added for [gateway issue #1](https://github.com/yvesmariano/mattermost-message-gateway/issues/1).
+Sending, deleting, ephemeral messages, direct messages and user lookup need the gateway routes added for [gateway issue #1](https://github.com/y3dev/mattermost-message-gateway/issues/1).
 
 ## Ephemeral messages
 
